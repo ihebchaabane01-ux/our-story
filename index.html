@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Story ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="introScreen" style="display:none;">
+
+    <div class="intro-content">
+
+        <h1>A Gift</h1>
+
+        <h2>Made With ❤️</h2>
+
+        <p>Especially For</p>
+
+        <h3>🌸 Maram 🌸</h3>
+
+    </div>
+
+</div>
+
+    <!-- صفحة تسجيل الدخول -->
+     
+
+        </div>
+
+        <div class="flap"></div>
+
+    </div>
+
+</div>
+    <div class="container" id="loginPage">
+
+        <h1>🌸 مرحبًا علوشتي 🌸</h1>
+
+        <p>أدخلي كلمة السر 🤍</p>
+
+        <input
+            type="password"
+            id="pass"
+            placeholder="كلمة السر">
+
+        <button onclick="checkPass()">
+            ❤️ دخول
+        </button>
+
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div class="container" id="homePage" style="display:none;">
+
+        <h1>💜 إيهاب & مرام 💜</h1>
+
+        <h2 id="typing"></h2>
+
+        <br>
+
+        <!-- عداد الحب -->
+        <div class="timer-box">
+
+            <h3>💜 مع بعضنا منذ 💜</h3>
+
+            <div class="timer-grid">
+
+                <div class="time-card">
+                    <span id="years">0</span>
+                    <small>سنوات</small>
+                </div>
+
+                <div class="time-card">
+                    <span id="months">0</span>
+                    <small>أشهر</small>
+                </div>
+
+                <div class="time-card">
+                    <span id="days">0</span>
+                    <small>أيام</small>
+                </div>
+
+                <div class="time-card">
+                    <span id="hours">0</span>
+                    <small>ساعات</small>
+                </div>
+
+                <div class="time-card">
+                    <span id="minutes">0</span>
+                    <small>دقائق</small>
+                </div>
+
+                <div class="time-card">
+                    <span id="seconds">0</span>
+                    <small>ثواني</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- زر البداية -->
+       <button id="startBtn" onclick="startStory()">
+    🎁 إبدأ رحلتنا
+</button>
+<div id="story" style="display:none; margin-top:35px;">
+
+    <div class="polaroid">
+
+        <img
+            id="storyImage"
+            src="images/photo1.jpg"
+            alt="Our Memory"
+            class="story-image">
+
+        <h2 id="storyText"></h2>
+        <button onclick="nextMemory()">
+➡️ التالي
+</button>
+
+    </div>
+
+</div>
+
+    </div>
+    <div id="ending" class="container" style="display:none;">
+
+    <h1>💜 إلى هنا وصلنا... 💜</h1>
+
+    <p style="font-size:22px;line-height:2;">
+
+        لكن الذكريات مازالت تكبر معاك كل يوم... 🌸
+        <br><br>
+
+        شكراً لأنك كنتِ أجمل صدفة في حياتي.
+        <br>
+
+        وكل لحظة معاك هي ذكرى نحافظو عليها. ❤️
+
+    </p>
+
+    <button id="lastMessageBtn" onclick="showFinalMessage()">
+    💌 عندي رسالة أخيرة...
+</button>
+<div id="finalMessage" style="display:none; margin-top:40px;">
+
+    <h2 id="typeMessage"></h2>
+
+</div>
+
+</div>
+
+    <!-- موسيقى -->
+    <audio id="music" loop>
+        <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
