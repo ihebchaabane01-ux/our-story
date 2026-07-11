@@ -388,3 +388,175 @@ transform:translateY(-3px);
     }
 
 }
+/* ===========================
+   CINEMATIC INTRO
+=========================== */
+
+#introScreen{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at center, rgba(168,85,247,.35), transparent 45%),
+        linear-gradient(135deg,#240046,#5a189a,#9d4edd);
+    transition:opacity .8s ease;
+}
+
+.intro-content{
+    text-align:center;
+    color:white;
+    animation:none;
+}
+
+.intro-heart{
+    font-size:70px;
+    opacity:0;
+    animation:heartIntro 1.2s ease forwards,
+              heartBeat 1.5s ease-in-out 1.2s infinite;
+}
+
+.intro-line{
+    opacity:0;
+    transform:translateY(20px);
+    animation:showIntroLine .8s ease forwards;
+}
+
+.line1{
+    animation-delay:.7s;
+    font-size:45px;
+}
+
+.line2{
+    animation-delay:1.4s;
+    font-size:25px;
+    letter-spacing:4px;
+}
+
+.line3{
+    display:block;
+    animation-delay:2s;
+    margin:15px 0;
+    opacity:0;
+}
+
+.line4{
+    animation-delay:2.5s;
+    font-size:50px;
+    letter-spacing:10px;
+    text-shadow:0 0 25px rgba(255,255,255,.8);
+}
+
+.line5{
+    animation-delay:3.2s;
+    margin-top:20px;
+    letter-spacing:5px;
+}
+
+@keyframes showIntroLine{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes heartIntro{
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes heartBeat{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.15); }
+}
+/* ===========================
+   MOBILE RESPONSIVE
+=========================== */
+
+@media (max-width: 600px){
+
+    body{
+        padding:20px 10px;
+        align-items:flex-start;
+        overflow-y:auto;
+    }
+
+    .container{
+        width:100%;
+        max-width:100%;
+        padding:25px 15px;
+        border-radius:22px;
+        margin:auto;
+    }
+
+    h1{
+        font-size:28px;
+        word-wrap:break-word;
+    }
+
+    h2{
+        font-size:19px;
+        line-height:1.7;
+        word-wrap:break-word;
+        overflow-wrap:anywhere;
+    }
+
+    p{
+        font-size:16px;
+        overflow-wrap:anywhere;
+    }
+
+    .timer-box{
+        padding:15px 8px;
+    }
+
+    .timer-box h3{
+        font-size:18px;
+    }
+
+    .timer-grid{
+        display:grid;
+        grid-template-columns:repeat(3, 1fr);
+        gap:8px;
+    }
+
+    .time-card{
+        min-width:0;
+        padding:12px 5px;
+    }
+
+    .time-card span{
+        font-size:24px;
+    }
+
+    .time-card small{
+        font-size:12px;
+    }
+
+    .polaroid{
+        width:100%;
+        max-width:100%;
+        margin:20px auto;
+        padding:10px;
+    }
+
+    .story-image{
+        width:100%;
+        max-width:100%;
+        height:auto;
+        max-height:55vh;
+        object-fit:contain;
+        margin:0 auto;
+        transition:opacity .25s ease;
+    }
+
+    #storyText{
+        font-size:18px;
+        margin-top:15px;
+    }
+
+}

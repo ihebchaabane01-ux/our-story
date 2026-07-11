@@ -21,7 +21,7 @@ setTimeout(() => {
 
     intro.style.opacity = "0";
 
-},3000);
+},5000);
 
 setTimeout(() => {
 
@@ -31,7 +31,8 @@ setTimeout(() => {
     
  typeWriter();
 
-},4000);
+
+},6000);
 
 
         const text = "حبيت نعملك كادو بطريقة جديدةو unique يا روحي و يا عمري و راني نحبك و نموت عليك... ❤️";
@@ -54,7 +55,7 @@ setTimeout(() => {
 
     } else {
 
-        alert("❌ غالطة يا مصتكة");
+        alert("❌ غالطة يا مصتكة😊");
 
     }
 
@@ -175,28 +176,43 @@ document.getElementById("storyText").innerHTML = memories[currentMemory].text;
 
 let currentMemory = 0;
 function nextMemory() {
-    const img = document.getElementById("storyImage");
+    // Preload memories images
+memories.forEach(memory => {
 
-img.classList.remove("fade");
+    const img = new Image();
 
-void img.offsetWidth;
+    img.src = memory.image;
 
-img.classList.add("fade");
+});
 
     currentMemory++;
 
-if (currentMemory >= memories.length) {
+    if (currentMemory >= memories.length) {
 
-    document.getElementById("story").style.display = "none";
+        document.getElementById("story").style.display = "none";
+        document.getElementById("ending").style.display = "block";
 
-    document.getElementById("ending").style.display = "block";
+        return;
+    }
 
-    return;
+    const img = document.getElementById("storyImage");
+    const text = document.getElementById("storyText");
 
-}
+    img.style.opacity = "0";
+    text.style.opacity = "0";
 
-    document.getElementById("storyImage").src = memories[currentMemory].image;
-    document.getElementById("storyText").innerHTML = memories[currentMemory].text;
+    setTimeout(() => {
+
+        img.src = memories[currentMemory].image;
+        text.innerHTML = memories[currentMemory].text;
+
+        img.onload = () => {
+            img.style.opacity = "1";
+            text.style.opacity = "1";
+        };
+
+    }, 250);
+
 }
 function showFinalMessage() {
 
